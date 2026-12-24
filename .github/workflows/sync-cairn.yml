@@ -1,0 +1,58 @@
+name: Sync Cairn Cask
+
+on:
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@v4
+
+      - name: Fetch latest.json and update Casks/cairn.rb
+        run: |
+          node -e '
+          const fs = require("node:fs");
+          const path = "Casks/cairn.rb";
+          (async () => {
+            const url = "https://github.com/cairn-workspace/cairn/releases/download/nsh-preview/latest.json";
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`Failed to fetch latest.json: HTTP ${res.status}`);
+            const data = await res.json();
+            const version = data.version;
+            const armSha = data.platforms?.["macos-aarch64"]?.sha256;
+            const intelSha = data.platforms?.["macos-x86_64"]?.sha256;
+            if (!version || !armSha || !intelSha) {
+              throw new Error(`Missing version or macOS checksums in latest.json: ${JSON.stringify({ version, armSha, intelSha })}`);
+            }
+            let cask = fs.readFileSync(path, "utf8");
+            const next = cask
+              .replace(/version "[^"]+"/, `version "${version}"`)
+              .replace(/arm:\s+"[a-f0-9]{64}"/, `arm:   "${armSha}"`)
+              .replace(/intel:\s+"[a-f0-9]{64}"/, `intel: "${intelSha}"`);
+            fs.writeFileSync(path, next);
+            console.log(`Synced Casks/cairn.rb to ${version} (arm=${armSha.slice(0, 12)}, intel=${intelSha.slice(0, 12)})`);
+          })().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          '
+
+      - name: Commit and push if updated
+        run: |
+          if git diff --quiet Casks/cairn.rb; then
+            echo "Casks/cairn.rb is already up to date."
+            exit 0
+          fi
+          VERSION=$(grep -oE 'version "[^"]+"' Casks/cairn.rb | cut -d'"' -f2)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/cairn.rb
+          git commit -m "chore(cask): bump cairn to ${VERSION}"
+          git push origin HEAD:main
