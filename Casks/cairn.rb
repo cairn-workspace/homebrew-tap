@@ -1,9 +1,9 @@
 cask "cairn" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.1.9625"
-  sha256 arm:   "88956b1afbaca549606d8a4ab71d8f13dc69be784818b4adcde218a99bc9da95",
-         intel: "153083f6a4e5a1863ef69e3c6afa81254f7ae12ce70b5983ce9c1267e66c0f28"
+  version "0.1.9689"
+  sha256 arm:   "0edb0a160527461772213b0d574b80aa1838c53b70f7df0726ee7cebffc1c037",
+         intel: "c1c732e9d442c31bfcbe636735ede8633d44f53d886c40a279de4ae6be2782bc"
 
   url "https://github.com/cairn-workspace/cairn/releases/download/nsh-preview/Cairn-#{version}-macos-#{arch}.tar.gz"
   name "Cairn"
