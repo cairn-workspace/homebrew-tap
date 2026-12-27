@@ -21,7 +21,7 @@ jobs:
           const fs = require("node:fs");
           const path = "Casks/cairn.rb";
           (async () => {
-            const url = "https://github.com/cairn-workspace/cairn/releases/download/nsh-preview/latest.json";
+            const url = "https://github.com/cairn-workspace/cairn/releases/download/nsh-stable/latest.json";
             const res = await fetch(url);
             if (!res.ok) throw new Error(`Failed to fetch latest.json: HTTP ${res.status}`);
             const data = await res.json();

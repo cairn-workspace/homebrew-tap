@@ -5,13 +5,13 @@ cask "cairn" do
   sha256 arm:   "a6edae52306e782bdd28253c375d85916830aaf2a31ab7c7d23bd61fdee9b99b",
          intel: "33850983c030fef0612b310e3e51ee0c48fb83cf28b6708da609f9c5e1c17089"
 
-  url "https://github.com/cairn-workspace/cairn/releases/download/nsh-preview/Cairn-#{version}-macos-#{arch}.tar.gz"
+  url "https://github.com/cairn-workspace/cairn/releases/download/nsh-stable/Cairn-#{version}-macos-#{arch}.tar.gz"
   name "Cairn"
   desc "Native desktop workspace for orchestrating parallel AI agents"
   homepage "https://cairne.org"
 
   livecheck do
-    url "https://github.com/cairn-workspace/cairn/releases/download/nsh-preview/latest.json"
+    url "https://github.com/cairn-workspace/cairn/releases/download/nsh-stable/latest.json"
     regex(/"version"\s*:\s*"([^"]+)"/i)
   end
 
@@ -27,7 +27,7 @@ cask "cairn" do
   ]
 
   caveats <<~EOS
-    Cairn preview builds are currently ad-hoc signed while awaiting Apple notarization.
+    Cairn builds are currently ad-hoc signed while awaiting Apple notarization.
     Install with quarantine stripped:
       HOMEBREW_CASK_OPTS="--no-quarantine" brew install --cask cairn-workspace/tap/cairn
 
